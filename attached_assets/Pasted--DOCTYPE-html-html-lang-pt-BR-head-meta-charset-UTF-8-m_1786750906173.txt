@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FeetLab</title>
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Ícones -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+
+        /* =========================================================
+           CORES
+        ========================================================= */
+
+        :root {
+            --yellow: #facc15;
+            --yellow-hover: #fde047;
+            --black: #000;
+            --white: #fff;
+            --gray: #a1a1aa;
+            --gray-dark: #18181b;
+            --border: rgba(255,255,255,0.12);
+            --card: rgba(255,255,255,0.05);
+        }
+
+
+        /* =========================================================
+           APP
+        ========================================================= */
+
+        #app {
+            min-height: 100vh;
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 64px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 22px;
+
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(14px);
+
+            border-bottom: 1px solid var(--border);
+
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--yellow);
+        }
+
+        .nav-home {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--border);
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.04);
+            color: white;
+
+            transition: 0.2s;
+        }
+
+        .nav-home:hover {
+            color: var(--yellow);
+            border-color: var(--yellow);
+        }
+
+
+        /* =========================================================
+           TELAS
+        ========================================================= */
+
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding-top: 64px;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .container {
+            width: min(1100px, 100%);
+            margin: 0 auto;
+            padding: 40px 22px 70px;
+        }
+
+        .small-container {
+            width: min(520px, 100%);
+            margin: 0 auto;
+            padding: 40px 22px 70px;
+        }
+
+
+        /* =========================================================
+           HOME
+        ========================================================= */
+
+        .home {
+            min-height: calc(100vh - 64px);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 40px 22px;
+        }
+
+        .home-content {
+            width: 100%;
+            max-width: 720px;
+        }
+
+        .home-badge {
+            display: inline-block;
+
+            padding: 8px 14px;
+            margin-bottom: 22px;
+
+            border: 1px solid rgba(250,204,21,0.35);
+            border-radius: 999px;
+
+            color: var(--yellow);
+            font-size: 13px;
+            font-weight: 700;
+
+            background: rgba(250,204,21,0.06);
+        }
+
+        .home h1 {
+            font-size: clamp(48px, 10vw, 92px);
+            line-height: 0.95;
+            letter-spacing: -5px;
+            font-weight: 900;
+
+            margin-bottom: 25px;
+        }
+
+        .home h1 span {
+            color: var(--yellow);
+        }
+
+        .home-subtitle {
+            max-width: 620px;
+            margin: 0 auto 14px;
+
+            color: #e4e4e7;
+            font-size: clamp(18px, 3vw, 24px);
+            font-weight: 600;
+        }
+
+        .home-description {
+            max-width: 560px;
+            margin: 0 auto 38px;
+
+            color: #8f8f96;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .home-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+
+        /* =========================================================
+           BOTÕES
+        ========================================================= */
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+
+            min-height: 48px;
+
+            padding: 0 25px;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: var(--yellow-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .btn-secondary:hover {
+            color: var(--yellow);
+            border-color: var(--yellow);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+
+        /* =========================================================
+           CABEÇALHO DAS TELAS
+        ========================================================= */
+
+        .screen-header {
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            border: none;
+            background: transparent;
+
+            color: #8f8f96;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            margin-bottom: 24px;
+        }
+
+        .back-btn:hover {
+            color: var(--yellow);
+        }
+
+        .screen-title {
+            font-size: clamp(30px, 6vw, 42px);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 8px;
+        }
+
+        .screen-description {
+            color: #85858c;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================================================
+           FORMULÁRIOS
+        ========================================================= */
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #a1a1aa;
+        }
+
+        .input {
+            width: 100%;
+            height: 52px;
+
+            padding: 0 15px;
+
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.14);
+
+            background: rgba(255,255,255,0.06);
+            color: white;
+
+            outline: none;
+
+            font-size: 15px;
+
+            transition: 0.2s;
+        }
+
+        .input:focus {
+            border-color: var(--yellow);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .textarea {
+            width: 100%;
+            min-height: 130px;
+
+            padding: 14px;
+
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.14);
+
+            background: rgba(255,255,255,0.06);
+            color: white;
+
+            outline: none;
+            resize: vertical;
+
+            font-size: 15px;
+        }
+
+        .textarea:focus {
+            border-color: var(--yellow);
+        }
+
+
+        /* =========================================================
+           PREFERÊNCIAS
+        ========================================================= */
+
+        .preference-section {
+            margin-bottom: 30px;
+        }
+
+        .preference-title {
+            color: #a1a1aa;
+            font-size: 14px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .chip {
+            border: 1px solid rgba(255,255,255,0.22);
+            background: transparent;
+
+            color: #d4d4d8;
+
+            padding: 9px 14px;
+
+            border-radius: 999px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.15s;
+        }
+
+        .chip:hover {
+            border-color: var(--yellow);
+        }
+
+        .chip.selected {
+            background: var(--yellow);
+            border-color: var(--yellow);
+            color: #000;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: #c4c4ca;
+            font-size: 14px;
+        }
+
+        .checkbox-row input {
+            width: 18px;
+            height: 18px;
+
+            accent-color: var(--yellow);
+        }
+
+
+        /* =========================================================
+           RESULTADOS
+        ========================================================= */
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+
+            margin-bottom: 28px;
+        }
+
+        .filter {
+            border: 1px solid rgba(255,255,255,0.18);
+            background: transparent;
+
+            color: #a1a1aa;
+
+            padding: 8px 13px;
+
+            border-radius: 999px;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .filter:hover,
+        .filter.active {
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+
+        .products-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .product-card {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+            border-radius: 17px;
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: rgba(250,204,21,0.55);
+            transform: translateY(-3px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+
+            object-fit: cover;
+
+            display: block;
+
+            background: #111;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-name {
+            font-weight: 800;
+            font-size: 16px;
+
+            margin-bottom: 4px;
+        }
+
+        .product-brand {
+            color: #71717a;
+            font-size: 12px;
+        }
+
+        .product-price {
+            color: var(--yellow);
+
+            font-size: 18px;
+            font-weight: 900;
+
+            margin-top: 8px;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 8px;
+
+            color: #71717a;
+
+            font-size: 12px;
+
+            margin-top: 9px;
+        }
+
+        .product-store {
+            color: #8a8a91;
+
+            font-size: 12px;
+
+            margin-top: 8px;
+        }
+
+
+        /* =========================================================
+           PRODUTO
+        ========================================================= */
+
+        .product-detail {
+            width: min(720px, 100%);
+            margin: 0 auto;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: min(500px, 70vw);
+
+            object-fit: cover;
+
+            border-radius: 20px;
+
+            margin-bottom: 24px;
+
+            background: #111;
+        }
+
+        .detail-name {
+            font-size: 30px;
+            font-weight: 900;
+
+            margin-bottom: 5px;
+        }
+
+        .detail-brand {
+            color: #71717a;
+            font-size: 14px;
+        }
+
+        .detail-price {
+            color: var(--yellow);
+
+            font-size: 28px;
+            font-weight: 900;
+
+            margin-top: 12px;
+        }
+
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+
+            margin-top: 18px;
+        }
+
+        .detail-tag {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid var(--border);
+
+            padding: 8px 12px;
+
+            border-radius: 999px;
+
+            color: #c4c4ca;
+
+            font-size: 12px;
+        }
+
+        .store-box {
+            margin-top: 25px;
+
+            padding: 18px;
+
+            border: 1px solid var(--border);
+            border-radius: 14px;
+
+            background: rgba(255,255,255,0.04);
+        }
+
+        .store-label {
+            color: #71717a;
+            font-size: 11px;
+
+            margin-bottom: 5px;
+        }
+
+        .store-name {
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .store-delivery {
+            color: #85858c;
+            font-size: 13px;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 10px;
+
+            margin-top: 25px;
+        }
+
+        .detail-actions .btn {
+            flex: 1;
+        }
+
+
+        /* =========================================================
+           COMPRA
+        ========================================================= */
+
+        .order-box {
+            background: rgba(255,255,255,0.04);
+
+            border: 1px solid var(--border);
+
+            border-radius: 17px;
+
+            padding: 20px;
+
+            margin-bottom: 20px;
+        }
+
+        .order-product {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .order-product img {
+            width: 80px;
+            height: 80px;
+
+            border-radius: 12px;
+
+            object-fit: cover;
+        }
+
+        .order-product-info {
+            flex: 1;
+        }
+
+        .order-product-name {
+            font-weight: 800;
+        }
+
+        .order-product-price {
+            color: var(--yellow);
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .payment-options {
+            display: grid;
+            gap: 10px;
+
+            margin-top: 12px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 14px;
+
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+
+            color: #d4d4d8;
+
+            cursor: pointer;
+        }
+
+        .payment-option:has(input:checked) {
+            border-color: var(--yellow);
+        }
+
+        .payment-option input {
+            accent-color: var(--yellow);
+        }
+
+
+        /* =========================================================
+           CONFIRMAÇÃO
+        ========================================================= */
+
+        .success-box {
+            max-width: 550px;
+            margin: 60px auto;
+
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 82px;
+            height: 82px;
+
+            margin: 0 auto 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: rgba(250,204,21,0.12);
+            color: var(--yellow);
+        }
+
+        .success-box h2 {
+            font-size: 32px;
+            font-weight: 900;
+
+            margin-bottom: 10px;
+        }
+
+        .success-box p {
+            color: #85858c;
+            line-height: 1.7;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================================================
+           FEEDBACK
+        ========================================================= */
+
+        .rating {
+            display: flex;
+            gap: 8px;
+
+            margin: 15px 0 25px;
+        }
+
+        .star {
+            border: none;
+            background: transparent;
+
+            color: #52525b;
+
+            font-size: 36px;
+
+            padding: 0;
+
+            transition: 0.15s;
+        }
+
+        .star:hover,
+        .star.selected {
+            color: var(--yellow);
+        }
+
+        .feedback-note {
+            color: #71717a;
+            font-size: 12px;
+            margin-top: -17px;
+            margin-bottom: 22px;
+        }
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        #toast {
+            position: fixed;
+
+            left: 50%;
+            bottom: 25px;
+
+            transform: translate(-50%, 20px);
+
+            background: #18181b;
+            color: white;
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            padding: 13px 18px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            opacity: 0;
+            pointer-events: none;
+
+            transition: 0.25s;
+
+            z-index: 2000;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+
+        /* =========================================================
+           RESPONSIVIDADE
+        ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .container,
+            .small-container {
+                padding-left: 17px;
+                padding-right: 17px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 230px;
+            }
+
+            .detail-actions {
+                flex-direction: column;
+            }
+
+            .home h1 {
+                letter-spacing: -3px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================================================
+         NAVBAR
+    ========================================================= -->
+
+    <nav class="navbar">
+
+        <button
+            class="logo"
+            onclick="navigate('home')"
+            style="background:none;border:none;color:white;"
+        >
+            Feet<span>Lab</span>
+        </button>
+
+        <button
+            class="nav-home"
+            onclick="navigate('home')"
+            title="Página inicial"
+        >
+            <i data-lucide="home"></i>
+        </button>
+
+    </nav>
+
+
+    <main id="app">
+
+
+        <!-- =====================================================
+             TELA 1 — HOME
+        ===================================================== -->
+
+        <section id="home" class="screen active">
+
+            <div class="home">
+
+                <div class="home-content">
+
+                    <div class="home-badge">
+                        ENCONTRE O QUE COMBINA COM VOCÊ
+                    </div>
+
+                    <h1>
+                        Feet<span>Lab</span>
+                    </h1>
+
+                    <p class="home-subtitle">
+                        Encontre roupas e calçados do seu tamanho,
+                        de acordo com o seu estilo e preferências.
+                    </p>
+
+                    <p class="home-description">
+                        O FeetLab ajuda você a encontrar produtos
+                        de diferentes lojas, considerando tamanho,
+                        marca, preço, avaliação e distância.
+                    </p>
+
+                    <div class="home-buttons">
+
+                        <!-- COMEÇAR -->
+                        <button
+                            class="btn btn-primary"
+                            onclick="navigate('cadastro')"
+                        >
+                            Começar
+                        </button>
+
+                        <!-- ENTRAR -->
+                        <button
+                            class="btn btn-secondary"
+                            onclick="navigate('login')"
+                        >
+                            Entrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 2 — CADASTRO
+        ===================================================== -->
+
+        <section id="cadastro" class="screen">
+
+            <div class="small-container">
+
+                <div class="screen-header">
+
+                    <button
+                        class="back-btn"
+                        onclick="goBack()"
+                    >
+                        <i data-lucide="arrow-left"></i>
+                        Voltar
+                    </button>
+
+                    <h2 class="screen-title">
+                        Criar conta
+                    </h2>
+
+                    <p class="screen-description">
+                        Crie sua conta para começar a usar o FeetLab.
+                    </p>
+
+                </div>
+
+
+                <form
+                    class="form"
+                    onsubmit="createAccount(event)"
+                >
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Nome
+                        </label>
+
+                        <input
+                            id="cad-nome"
+                            class="input"
+                            type="text"
+                            placeholder="Digite seu nome"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Idade
+                        </label>
+
+                        <input
+                            id="cad-idade"
+                            class="input"
+                            type="number"
+                            min="1"
+                            max="120"
+                            placeholder="Digite sua idade"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            E-mail
+                        </label>
+
+                        <input
+                            id="cad-email"
+                            class="input"
+                            type="email"
+                            placeholder="seuemail@email.com"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Senha
+                        </label>
+
+                        <input
+                            id="cad-senha"
+                            class="input"
+                            type="password"
+                            placeholder="Crie uma senha"
+                            minlength="4"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Cidade
+                        </label>
+
+                        <input
+                            id="cad-cidade"
+                            class="input"
+                            type="text"
+                            placeholder="Digite sua cidade"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-full"
+                    >
+                        Criar conta e continuar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 3 — LOGIN
+        ===================================================== -->
+
+        <section id="login" class="screen">
+
+            <div class="small-container">
+
+                <div class="screen-header">
+
+                    <button
+                        class="back-btn"
+                        onclick="goBack()"
+                    >
+                        <i data-lucide="arrow-left"></i>
+                        Voltar
+                    </button>
+
+                    <h2 class="screen-title">
+                        Entrar
+                    </h2>
+
+                    <p class="screen-description">
+                        Entre com o e-mail e a senha da sua conta.
+                    </p>
+
+                </div>
+
+
+                <form
+                    class="form"
+                    onsubmit="login(event)"
+                >
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            E-mail
+                        </label>
+
+                        <input
+                            id="login-email"
+                            class="input"
+                            type="email"
+                            placeholder="seuemail@email.com"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Senha
+                        </label>
+
+                        <input
+                            id="login-senha"
+                            class="input"
+                            type="password"
+                            placeholder="Sua senha"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-full"
+                    >
+                        Entrar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 4 — TAMANHOS
+        ===================================================== -->
+
+        <section id="tamanhos" class="screen">
+
+            <div class="small-container">
+
+                <div class="screen-header">
+
+                    <button
+                        class="back-btn"
+                        onclick="goBack()"
+                    >
+                        <i data-lucide="arrow-left"></i>
+                        Voltar
+                    </button>
+
+                    <h2 class="screen-title">
+                        Seus tamanhos
+                    </h2>
+
+                    <p class="screen-description">
+                        Informe seus tamanhos para receber recomendações
+                        mais compatíveis com você.
+                    </p>
+
+                </div>
+
+
+                <form
+                    class="form"
+                    onsubmit="saveSizes(event)"
+                >
+
+                    <!-- SEM VALOR PADRÃO -->
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Tamanho do calçado
+                        </label>
+
+                        <input
+                            id="tam-calcado"
+                            class="input"
+                            type="text"
+                            inputmode="numeric"
+                            placeholder="Ex.: 42"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- SEM VALOR PADRÃO -->
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Tamanho da camiseta
+                        </label>
+
+                        <input
+                            id="tam-camiseta"
+                            class="input"
+                            type="text"
+                            placeholder="Ex.: GG"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- SEM VALOR PADRÃO -->
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Tamanho da calça
+                        </label>
+
+                        <input
+                            id="tam-calca"
+                            class="input"
+                            type="text"
+                            placeholder="Ex.: 48"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- NÃO EXISTE "OUTRO" -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-full"
+                    >
+                        Continuar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 5 — PREFERÊNCIAS
+        ===================================================== -->
+
+        <section id="preferencias" class="screen">
+
+            <div class="small-container">
+
+                <div class="screen-header">
+
+                    <button
+                        class="back-btn"
+                        onclick="goBack()"
+                    >
+                        <i data-lucide="arrow-left"></i>
+                        Voltar
+                    </button>
+
+                    <h2 class="screen-title">
+                        Suas preferências
+                    </h2>
+
+                    <p class="screen-description">
+                        Escolha o que você gosta para melhorar
+                        as recomendações.
+                    </p>
+
+                </div>
+
+
+                <!-- MARCAS -->
+
+                <div class="preference-section">
+
+                    <p class="preference-title">
+                        Marcas
+                    </p>
+
+                    <div class="chips">
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Nike
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Adidas
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Reserva
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Zara
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Puma
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TIPO -->
+
+                <div class="preference-section">
+
+                    <p class="preference-title">
+                        Tipo de produto
+                    </p>
+
+                    <div class="chips">
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Calçados
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Camisetas
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Calças
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Moletons
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PREÇO -->
+
+                <div class="preference-section">
+
+                    <p class="preference-title">
+                        Faixa de preço
+                    </p>
+
+                    <div class="chips">
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            Até R$100
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            R$100–R$300
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="toggleChip(this)"
+                        >
+                            R$300+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DISTÂNCIA -->
+
+                <div class="preference-section">
+
+                    <label class="checkbox-row">
+
+                        <input
+                            id="preferencia-proximo"
+                            type="checkbox"
+                        >
+
+                        Mostrar produtos próximos
+
+                    </label>
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary btn-full"
+                    onclick="savePreferences()"
+                >
+                    Encontrar produtos
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 6 — RESULTADOS
+        ===================================================== -->
+
+        <section id="resultados" class="screen">
+
+            <div class="container">
+
+                <div class="screen-header">
+
+                    <button
+                        class="back-btn"
+                        onclick="goBack()"
+                    >
+                        <i data-lucide="arrow-left"></i>
+                        Voltar
+                    </button>
+
+                    <h2 class="screen-title">
+                        Produtos para você
+                    </h2>
+
+                    <p class="screen-description">
+                        Encontramos produtos compatíveis com suas
+                        preferências e tamanhos.
+                    </p>
+
+                </div>
+
+
+                <!-- FILTROS -->
+
+                <div class="filters">
+
+                    <button
+                        class="filter"
+                        onclick="sortProducts('price')"
+                    >
+                        Menor preço
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="sortProducts('rating')"
+                    >
+                        Melhor avaliação
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="sortProducts('distance')"
+                    >
+                        Mais próximo
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterBrand()"
+                    >
+                        Marca
+                    </button>
+
+                    <button
+                        class="filter"
+                        onclick="filterType()"
+                    >
+                        Tipo
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="products-grid"
+                    class="products-grid"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 7 — DETALHES DO PRODUTO
+        ===================================================== -->
+
+        <section id="produto" class="screen">
+
+            <div class="container">
+
+                <div class="product-detail">
+
+                    <button
+                        class="back-btn"
+                        onclick="goBack()"
+                    >
+                        <i data-lucide="arrow-left"></i>
+                        Voltar
+                    </button>
+
+
+                    <img
+                        id="detail-image"
+                        class="detail-image"
+                        src=""
+                        alt="Produto"
+                    >
+
+
+                    <h2
+                        id="detail-name"
+                        class="detail-name"
+                    ></h2>
+
+
+                    <p
+                        id="detail-brand"
+                        class="detail-brand"
+                    ></p>
+
+
+                    <p
+                        id="detail-price"
+                        class="detail-price"
+                    ></p>
+
+
+                    <div class="detail-tags">
+
+                        <span
+                            id="detail-size"
+                            class="detail-tag"
+                        ></span>
+
+                        <span class="detail-tag">
+                            ⭐ 4.8
+                        </span>
+
+                        <span class="detail-tag">
+                            127 avaliações
+                        </span>
+
+                    </div>
+
+
+                    <div class="store-box">
+
+                        <p class="store-label">
+                            LOJA
+                        </p>
+
+                        <p
+                            id="detail-store"
+                            class="store-name"
+                        ></p>
+
+                        <p
+                            id="detail-delivery"
+                            class="store-delivery"
+                        ></p>
+
+                    </div>
+
+
+                    <div class="detail-actions">
+
+                        <button
+                            class="btn btn-secondary"
+                            onclick="goBack()"
+                        >
+                            Voltar
+                        </button>
+
+                        <!-- COMPRA VEM ANTES DO FEEDBACK -->
+                        <button
+                            class="btn btn-primary"
+                            onclick="openPurchase()"
+                        >
+                            Comprar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 8 — COMPRA
+        ===================================================== -->
+
+        <section id="compra" class="screen">
+
+            <div class="small-container">
+
+                <div class="screen-header">
+
+                    <button
+                        class="back-btn"
+                        onclick="goBack()"
+                    >
+                        <i data-lucide="arrow-left"></i>
+                        Voltar
+                    </button>
+
+                    <h2 class="screen-title">
+                        Finalizar compra
+                    </h2>
+
+                    <p class="screen-description">
+                        Confira o produto e escolha a forma de pagamento.
+                    </p>
+
+                </div>
+
+
+                <div class="order-box">
+
+                    <div class="order-product">
+
+                        <img
+                            id="purchase-image"
+                            src=""
+                            alt="Produto"
+                        >
+
+                        <div class="order-product-info">
+
+                            <p
+                                id="purchase-name"
+                                class="order-product-name"
+                            ></p>
+
+                            <p
+                                id="purchase-price"
+                                class="order-product-price"
+                            ></p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ENTREGA -->
+
+                <div class="form">
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Endereço de entrega
+                        </label>
+
+                        <input
+                            id="purchase-address"
+                            class="input"
+                            type="text"
+                            placeholder="Rua, número e bairro"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Forma de pagamento
+                        </label>
+
+                        <div class="payment-options">
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    value="pix"
+                                    checked
+                                >
+
+                                Pix
+
+                            </label>
+
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    value="card"
+                                >
+
+                                Cartão de crédito
+
+                            </label>
+
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    value="boleto"
+                                >
+
+                                Boleto
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary btn-full"
+                        onclick="finishPurchase()"
+                    >
+                        Confirmar compra
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 9 — CONFIRMAÇÃO
+        ===================================================== -->
+
+        <section id="confirmacao" class="screen">
+
+            <div class="container">
+
+                <div class="success-box">
+
+                    <div class="success-icon">
+
+                        <i
+                            data-lucide="check"
+                            style="width:42px;height:42px"
+                        ></i>
+
+                    </div>
+
+
+                    <h2>
+                        Compra realizada!
+                    </h2>
+
+
+                    <p>
+                        Sua compra foi registrada com sucesso.
+                        Agora você pode avaliar sua experiência
+                        e deixar um feedback sobre o produto.
+                    </p>
+
+
+                    <!-- FEEDBACK SÓ É LIBERADO APÓS COMPRA -->
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openFeedback()"
+                    >
+                        Avaliar compra
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 10 — FEEDBACK
+        ===================================================== -->
+
+        <section id="feedback" class="screen">
+
+            <div class="small-container">
+
+                <div class="screen-header">
+
+                    <button
+                        class="back-btn"
+                        onclick="goBack()"
+                    >
+                        <i data-lucide="arrow-left"></i>
+                        Voltar
+                    </button>
+
+                    <h2 class="screen-title">
+                        Avalie sua compra
+                    </h2>
+
+                    <p class="screen-description">
+                        Sua avaliação ajuda outros usuários
+                        e melhora a experiência do FeetLab.
+                    </p>
+
+                </div>
+
+
+                <!-- PRODUTO -->
+
+                <div class="order-box">
+
+                    <div class="order-product">
+
+                        <img
+                            id="feedback-image"
+                            src=""
+                            alt="Produto"
+                        >
+
+                        <div class="order-product-info">
+
+                            <p
+                                id="feedback-name"
+                                class="order-product-name"
+                            ></p>
+
+                            <p>
+                                Produto comprado
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ESTRELAS -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Sua avaliação
+                    </label>
+
+                    <div
+                        id="rating"
+                        class="rating"
+                    >
+
+                        <button
+                            class="star"
+                            onclick="setRating(1)"
+                        >
+                            ★
+                        </button>
+
+                        <button
+                            class="star"
+                            onclick="setRating(2)"
+                        >
+                            ★
+                        </button>
+
+                        <button
+                            class="star"
+                            onclick="setRating(3)"
+                        >
+                            ★
+                        </button>
+
+                        <button
+                            class="star"
+                            onclick="setRating(4)"
+                        >
+                            ★
+                        </button>
+
+                        <button
+                            class="star"
+                            onclick="setRating(5)"
+                        >
+                            ★
+                        </button>
+
+                    </div>
+
+                    <p class="feedback-note">
+                        Selecione de 1 a 5 estrelas.
+                    </p>
+
+                </div>
+
+
+                <!-- COMENTÁRIO -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Comentário
+                    </label>
+
+                    <textarea
+                        id="feedback-comment"
+                        class="textarea"
+                        placeholder="Conte como foi sua experiência..."
+                    ></textarea>
+
+                </div>
+
+
+                <br>
+
+
+                <button
+                    class="btn btn-primary btn-full"
+                    onclick="submitFeedback()"
+                >
+                    Enviar avaliação
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TELA 11 — FEEDBACK ENVIADO
+        ===================================================== -->
+
+        <section id="feedback-sucesso" class="screen">
+
+            <div class="container">
+
+                <div class="success-box">
+
+                    <div class="success-icon">
+
+                        <i
+                            data-lucide="star"
+                            style="width:42px;height:42px"
+                        ></i>
+
+                    </div>
+
+
+                    <h2>
+                        Obrigado pela avaliação!
+                    </h2>
+
+
+                    <p>
+                        Seu feedback foi registrado com sucesso.
+                    </p>
+
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="navigate('resultados')"
+                    >
+                        Voltar aos produtos
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- TOAST -->
+
+    <div id="toast"></div>
+
+
+
+    <script>
+
+        /* =========================================================
+           ESTADO DA APLICAÇÃO
+        ========================================================= */
+
+        const state = {
+
+            currentScreen: "home",
+
+            history: ["home"],
+
+            user: JSON.parse(
+                localStorage.getItem("feetlab_user") || "null"
+            ),
+
+            sizes: JSON.parse(
+                localStorage.getItem("feetlab_sizes") || "null"
+            ),
+
+            preferences: JSON.parse(
+                localStorage.getItem("feetlab_preferences") || "null"
+            ),
+
+            currentProduct: null,
+
+            purchased: JSON.parse(
+                localStorage.getItem("feetlab_purchased") || "false"
+            ),
+
+            rating: 0
+
+        };
+
+
+        /* =========================================================
+           PRODUTOS
+        ========================================================= */
+
+        const products = [
+
+            {
+                id: 1,
+                name: "Air Max Street",
+                brand: "Nike",
+                type: "Calçados",
+                price: 299.90,
+                rating: 4.8,
+                distance: 2.1,
+                size: "42",
+                store: "Urban Store",
+                delivery: "Entrega em 3–5 dias",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+            },
+
+            {
+                id: 2,
+                name: "Camiseta Essential",
+                brand: "Adidas",
+                type: "Camisetas",
+                price: 119.90,
+                rating: 4.5,
+                distance: 5.3,
+                size: "GG",
+                store: "Style Center",
+                delivery: "Entrega em 2–4 dias",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80"
+            },
+
+            {
+                id: 3,
+                name: "Calça Urban Fit",
+                brand: "Reserva",
+                type: "Calças",
+                price: 249.90,
+                rating: 4.2,
+                distance: 0.8,
+                size: "48",
+                store: "Reserva Store",
+                delivery: "Entrega em 1–3 dias",
+                image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80"
+            },
+
+            {
+                id: 4,
+                name: "Ultraboost Runner",
+                brand: "Adidas",
+                type: "Calçados",
+                price: 499.90,
+                rating: 4.9,
+                distance: 1.5,
+                size: "42",
+                store: "Runner Shop",
+                delivery: "Entrega em 2–3 dias",
+                image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=80"
+            },
+
+            {
+                id: 5,
+                name: "Moletom Essential",
+                brand: "Puma",
+                type: "Moletons",
+                price: 219.90,
+                rating: 4.6,
+                distance: 8.0,
+                size: "GG",
+                store: "Street Wear",
+                delivery: "Entrega em 4–6 dias",
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80"
+            },
+
+            {
+                id: 6,
+                name: "Camiseta Premium",
+                brand: "Zara",
+                type: "Camisetas",
+                price: 149.90,
+                rating: 4.3,
+                distance: 3.7,
+                size: "GG",
+                store: "Zara Center",
+                delivery: "Entrega em 2–5 dias",
+                image: "https://images.unsplash.com/photo-1583743814966-8936f37f4678?auto=format&fit=crop&w=900&q=80"
+            }
+
+        ];
+
+
+        /* =========================================================
+           NAVEGAÇÃO
+        ========================================================= */
+
+        function navigate(screenId, addHistory = true) {
+
+            const target = document.getElementById(screenId);
+
+            if (!target) {
+                console.error("Tela não encontrada:", screenId);
+                return;
+            }
+
+
+            /*
+             * Esconde todas as telas.
+             */
+
+            document.querySelectorAll(".screen").forEach(screen => {
+
+                screen.classList.remove("active");
+
+            });
+
+
+            /*
+             * Mostra a tela solicitada.
+             */
+
+            target.classList.add("active");
+
+
+            /*
+             * Guarda histórico para o botão Voltar.
+             */
+
+            if (
+                addHistory &&
+                state.currentScreen !== screenId
+            ) {
+
+                state.history.push(screenId);
+
+            }
+
+
+            state.currentScreen = screenId;
+
+
+            /*
+             * Volta para o topo.
+             */
+
+            window.scrollTo({
+                top: 0,
+                behavior: "instant"
+            });
+
+
+            /*
+             * Atualiza os ícones.
+             */
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+        }
+
+
+        /* =========================================================
+           BOTÃO VOLTAR
+        ========================================================= */
+
+        function goBack() {
+
+            /*
+             * O histórico sempre começa com Home.
+             */
+
+            if (state.history.length <= 1) {
+
+                navigate("home", false);
+
+                state.history = ["home"];
+
+                return;
+            }
+
+
+            /*
+             * Remove a tela atual.
+             */
+
+            state.history.pop();
+
+
+            /*
+             * Descobre a tela anterior.
+             */
+
+            const previous =
+                state.history[state.history.length - 1];
+
+
+            /*
+             * Navega sem adicionar outra entrada
+             * ao histórico.
+             */
+
+            navigate(previous, false);
+
+        }
+
+
+        /* =========================================================
+           HOME
+        ========================================================= */
+
+        function goHome() {
+
+            state.history = ["home"];
+
+            navigate("home", false);
+
+        }
+
+
+        /* =========================================================
+           CADASTRO
+        ========================================================= */
+
+        function createAccount(event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById("cad-nome").value.trim();
+
+            const age =
+                document.getElementById("cad-idade").value.trim();
+
+            const email =
+                document.getElementById("cad-email").value.trim();
+
+            const password =
+                document.getElementById("cad-senha").value;
+
+            const city =
+                document.getElementById("cad-cidade").value.trim();
+
+
+            if (
+                !name ||
+                !age ||
+                !email ||
+                !password ||
+                !city
+            ) {
+
+                showToast("Preencha todos os campos.");
+
+                return;
+
+            }
+
+
+            state.user = {
+
+                name,
+                age,
+                email,
+                password,
+                city
+
+            };
+
+
+            localStorage.setItem(
+                "feetlab_user",
+                JSON.stringify(state.user)
+            );
+
+
+            showToast(
+                "Conta criada com sucesso."
+            );
+
+
+            navigate("tamanhos");
+
+        }
+
+
+        /* =========================================================
+           LOGIN
+        ========================================================= */
+
+        function login(event) {
+
+            event.preventDefault();
+
+
+            const email =
+                document.getElementById("login-email").value.trim();
+
+            const password =
+                document.getElementById("login-senha").value;
+
+
+            /*
+             * Se existe conta salva, valida.
+             */
+
+            if (state.user) {
+
+                if (
+                    email !== state.user.email ||
+                    password !== state.user.password
+                ) {
+
+                    showToast(
+                        "E-mail ou senha incorretos."
+                    );
+
+                    return;
+
+                }
+
+                showToast("Login realizado.");
+
+            }
+
+            /*
+             * Caso seja apenas uma demonstração sem conta,
+             * permite entrar.
+             */
+
+            else {
+
+                state.user = {
+                    name: "Usuário",
+                    email,
+                    password
+                };
+
+                localStorage.setItem(
+                    "feetlab_user",
+                    JSON.stringify(state.user)
+                );
+
+                showToast("Login realizado.");
+
+            }
+
+
+            /*
+             * Se o usuário já possui tamanhos,
+             * vai diretamente para preferências.
+             */
+
+            if (state.sizes) {
+
+                navigate("preferencias");
+
+            }
+
+            else {
+
+                navigate("tamanhos");
+
+            }
+
+        }
+
+
+        /* =========================================================
+           TAMANHOS
+        ========================================================= */
+
+        function saveSizes(event) {
+
+            event.preventDefault();
+
+
+            const calcado =
+                document.getElementById("tam-calcado").value.trim();
+
+            const camiseta =
+                document.getElementById("tam-camiseta").value.trim();
+
+            const calca =
+                document.getElementById("tam-calca").value.trim();
+
+
+            if (!calcado || !camiseta || !calca) {
+
+                showToast(
+                    "Informe os três tamanhos."
+                );
+
+                return;
+
+            }
+
+
+            state.sizes = {
+
+                calcado,
+                camiseta,
+                calca
+
+            };
+
+
+            localStorage.setItem(
+                "feetlab_sizes",
+                JSON.stringify(state.sizes)
+            );
+
+
+            navigate("preferencias");
+
+        }
+
+
+        /* =========================================================
+           CHIPS
+        ========================================================= */
+
+        function toggleChip(element) {
+
+            element.classList.toggle("selected");
+
+        }
+
+
+        /* =========================================================
+           PREFERÊNCIAS
+        ========================================================= */
+
+        function savePreferences() {
+
+            const selected =
+                [...document.querySelectorAll(".chip.selected")]
+                .map(chip => chip.textContent.trim());
+
+
+            const nearby =
+                document.getElementById(
+                    "preferencia-proximo"
+                ).checked;
+
+
+            state.preferences = {
+
+                selected,
+                nearby
+
+            };
+
+
+            localStorage.setItem(
+                "feetlab_preferences",
+                JSON.stringify(state.preferences)
+            );
+
+
+            renderProducts();
+
+            navigate("resultados");
+
+        }
+
+
+        /* =========================================================
+           RENDERIZAÇÃO DOS PRODUTOS
+        ========================================================= */
+
+        function renderProducts(list = products) {
+
+            const grid =
+                document.getElementById("products-grid");
+
+
+            grid.innerHTML = "";
+
+
+            list.forEach(product => {
+
+                const card =
+                    document.createElement("div");
+
+
+                card.className = "product-card";
+
+
+                card.onclick = function() {
+
+                    openProduct(product.id);
+
+                };
+
+
+                card.innerHTML = `
+
+                    <img
+                        class="product-image"
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+                    <div class="product-info">
+
+                        <p class="product-name">
+                            ${product.name}
+                        </p>
+
+                        <p class="product-brand">
+                            ${product.brand}
+                        </p>
+
+                        <p class="product-price">
+                            R$ ${product.price
+                                .toFixed(2)
+                                .replace(".", ",")}
+                        </p>
+
+                        <div class="product-meta">
+
+                            <span>
+                                Tam ${product.size}
+                            </span>
+
+                            <span>•</span>
+
+                            <span>
+                                ⭐ ${product.rating}
+                            </span>
+
+                        </div>
+
+                        <p class="product-store">
+                            ${product.store}
+                        </p>
+
+                        <p class="product-store">
+                            ${product.delivery} • ${product.distance} km
+                        </p>
+
+                    </div>
+                `;
+
+
+                grid.appendChild(card);
+
+            });
+
+        }
+
+
+        /* =========================================================
+           PRODUTO
+        ========================================================= */
+
+        function openProduct(id) {
+
+            const product =
+                products.find(item => item.id === id);
+
+
+            if (!product) return;
+
+
+            state.currentProduct = product;
+
+
+            document.getElementById(
+                "detail-image"
+            ).src = product.image;
+
+
+            document.getElementById(
+                "detail-name"
+            ).textContent = product.name;
+
+
+            document.getElementById(
+                "detail-brand"
+            ).textContent =
+                product.brand + " • " + product.type;
+
+
+            document.getElementById(
+                "detail-price"
+            ).textContent =
+                "R$ " +
+                product.price
+                    .toFixed(2)
+                    .replace(".", ",");
+
+
+            document.getElementById(
+                "detail-size"
+            ).textContent =
+                "Tamanho " + product.size;
+
+
+            document.getElementById(
+                "detail-store"
+            ).textContent =
+                product.store;
+
+
+            document.getElementById(
+                "detail-delivery"
+            ).textContent =
+                product.delivery +
+                " • " +
+                product.distance +
+                " km de distância";
+
+
+            navigate("produto");
+
+        }
+
+
+        /* =========================================================
+           COMPRA
+        ========================================================= */
+
+        function openPurchase() {
+
+            if (!state.currentProduct) {
+
+                showToast(
+                    "Selecione um produto primeiro."
+                );
+
+                return;
+
+            }
+
+
+            const product =
+                state.currentProduct;
+
+
+            document.getElementById(
+                "purchase-image"
+            ).src = product.image;
+
+
+            document.getElementById(
+                "purchase-name"
+            ).textContent = product.name;
+
+
+            document.getElementById(
+                "purchase-price"
+            ).textContent =
+                "R$ " +
+                product.price
+                    .toFixed(2)
+                    .replace(".", ",");
+
+
+            navigate("compra");
+
+        }
+
+
+        /* =========================================================
+           FINALIZAR COMPRA
+        ========================================================= */
+
+        function finishPurchase() {
+
+            const address =
+                document.getElementById(
+                    "purchase-address"
+                ).value.trim();
+
+
+            if (!address) {
+
+                showToast(
+                    "Informe o endereço de entrega."
+                );
+
+                return;
+
+            }
+
+
+            if (!state.currentProduct) {
+
+                showToast(
+                    "Nenhum produto selecionado."
+                );
+
+                return;
+
+            }
+
+
+            state.purchased = true;
+
+
+            localStorage.setItem(
+                "feetlab_purchased",
+                "true"
+            );
+
+
+            /*
+             * Compra concluída.
+             */
+
+            navigate("confirmacao");
+
+        }
+
+
+        /* =========================================================
+           FEEDBACK
+        ========================================================= */
+
+        function openFeedback() {
+
+            /*
+             * REGRA IMPORTANTE:
+             *
+             * Feedback somente pode ser aberto
+             * depois de uma compra.
+             */
+
+            if (!state.purchased) {
+
+                showToast(
+                    "Você precisa realizar uma compra primeiro."
+                );
+
+                return;
+
+            }
+
+
+            if (!state.currentProduct) {
+
+                showToast(
+                    "Produto não encontrado."
+                );
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "feedback-image"
+            ).src =
+                state.currentProduct.image;
+
+
+            document.getElementById(
+                "feedback-name"
+            ).textContent =
+                state.currentProduct.name;
+
+
+            navigate("feedback");
+
+        }
+
+
+        /* =========================================================
+           ESTRELAS
+        ========================================================= */
+
+        function setRating(value) {
+
+            state.rating = value;
+
+
+            const stars =
+                document.querySelectorAll(".star");
+
+
+            stars.forEach((star, index) => {
+
+                if (index < value) {
+
+                    star.classList.add("selected");
+
+                }
+
+                else {
+
+                    star.classList.remove("selected");
+
+                }
+
+            });
+
+        }
+
+
+        /* =========================================================
+           ENVIAR FEEDBACK
+        ========================================================= */
+
+        function submitFeedback() {
+
+            if (!state.purchased) {
+
+                showToast(
+                    "Você precisa comprar o produto antes."
+                );
+
+                return;
+
+            }
+
+
+            if (state.rating === 0) {
+
+                showToast(
+                    "Escolha uma quantidade de estrelas."
+                );
+
+                return;
+
+            }
+
+
+            const comment =
+                document.getElementById(
+                    "feedback-comment"
+                ).value.trim();
+
+
+            /*
+             * Em um protótipo podemos aceitar
+             * comentário vazio.
+             */
+
+            const feedback = {
+
+                product:
+                    state.currentProduct.id,
+
+                rating:
+                    state.rating,
+
+                comment,
+
+                date:
+                    new Date().toISOString()
+
+            };
+
+
+            localStorage.setItem(
+                "feetlab_feedback",
+                JSON.stringify(feedback)
+            );
+
+
+            navigate("feedback-sucesso");
+
+        }
+
+
+        /* =========================================================
+           FILTROS
+        ========================================================= */
+
+        function sortProducts(type) {
+
+            let sorted =
+                [...products];
+
+
+            if (type === "price") {
+
+                sorted.sort(
+                    (a,b) => a.price - b.price
+                );
+
+            }
+
+
+            if (type === "rating") {
+
+                sorted.sort(
+                    (a,b) => b.rating - a.rating
+                );
+
+            }
+
+
+            if (type === "distance") {
+
+                sorted.sort(
+                    (a,b) => a.distance - b.distance
+                );
+
+            }
+
+
+            renderProducts(sorted);
+
+        }
+
+
+        function filterBrand() {
+
+            const brand =
+                prompt(
+                    "Digite uma marca: Nike, Adidas, Reserva, Zara ou Puma"
+                );
+
+
+            if (!brand) return;
+
+
+            const result =
+                products.filter(product =>
+                    product.brand.toLowerCase() ===
+                    brand.toLowerCase()
+                );
+
+
+            renderProducts(result);
+
+        }
+
+
+        function filterType() {
+
+            const type =
+                prompt(
+                    "Digite o tipo: Calçados, Camisetas, Calças ou Moletons"
+                );
+
+
+            if (!type) return;
+
+
+            const result =
+                products.filter(product =>
+                    product.type.toLowerCase() ===
+                    type.toLowerCase()
+                );
+
+
+            renderProducts(result);
+
+        }
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        let toastTimeout;
+
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById("toast");
+
+
+            toast.textContent = message;
+
+
+            toast.classList.add("show");
+
+
+            clearTimeout(toastTimeout);
+
+
+            toastTimeout =
+                setTimeout(() => {
+
+                    toast.classList.remove("show");
+
+                }, 2500);
+
+        }
+
+
+        /* =========================================================
+           INICIALIZAÇÃO
+        ========================================================= */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                /*
+                 * Renderiza produtos inicialmente.
+                 */
+
+                renderProducts();
+
+
+                /*
+                 * Inicializa Lucide.
+                 */
+
+                if (window.lucide) {
+
+                    lucide.createIcons();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           GARANTE QUE O BACK BUTTON DO NAVEGADOR
+           TAMBÉM FUNCIONE
+        ========================================================= */
+
+        window.addEventListener(
+            "popstate",
+            () => {
+
+                goBack();
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
